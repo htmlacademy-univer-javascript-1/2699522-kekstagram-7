@@ -248,7 +248,10 @@ const onUploadCancelClick = (evt) => {
 };
 
 const onFieldKeydown = (evt) => {
-  if (isEscapeKey(evt)) {
+  if (
+    isEscapeKey(evt) &&
+    (evt.target === hashtagField || evt.target === commentField)
+  ) {
     evt.stopPropagation();
   }
 };
@@ -313,8 +316,7 @@ const initUploadForm = () => {
   effectsList.addEventListener('change', onEffectChange);
   uploadInput.addEventListener('change', onUploadInputChange);
   uploadCancel.addEventListener('click', onUploadCancelClick);
-  hashtagField.addEventListener('keydown', onFieldKeydown);
-  commentField.addEventListener('keydown', onFieldKeydown);
+  uploadForm.addEventListener('keydown', onFieldKeydown);
   uploadForm.addEventListener('submit', onUploadFormSubmit);
   updateScale();
   resetEffect();
